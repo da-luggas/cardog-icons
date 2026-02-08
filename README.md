@@ -1,45 +1,17 @@
-# Cardog Icons
+# @cardog-icons/react-native
 
-A comprehensive library of car brand logos and icons for React and React Native applications.
-
-## Packages
-
-This monorepo contains the following packages:
-
-- **@cardog-icons/core**: Core functionality for SVG optimization and processing
-- **@cardog-icons/react**: React components for car brand icons
-- **@cardog-icons/react-native**: React Native components for car brand icons
-- **web**: Documentation website and icon explorer
+React Native components for car brand logos and icons.
 
 ## Features
 
 - **380+ optimized SVG icons** for car brands
 - **Two variants**: Color (default) and Mono (dark mode optimized)
-- TypeScript support with type definitions
-- Support for both React and React Native
-- Consistent API across platforms
+- TypeScript support with full type definitions
+- Works with react-native-svg
 - Tree-shakable, only import what you need
-- Easy customization of size, color, and other props
-
-## What's New in v1.1.0
-
-- Added **Mono/Dark variants** for all icons - perfect for dark mode UIs
-- New brands: Bugatti, Buick, Koenigsegg, Pagani, Rivian
-- Improved icon optimization
+- Easy customization of size, color, and other SVG props
 
 ## Installation
-
-### React
-
-```bash
-npm install @cardog-icons/react
-# or
-yarn add @cardog-icons/react
-# or
-pnpm add @cardog-icons/react
-```
-
-### React Native
 
 ```bash
 npm install @cardog-icons/react-native react-native-svg
@@ -49,103 +21,96 @@ yarn add @cardog-icons/react-native react-native-svg
 pnpm add @cardog-icons/react-native react-native-svg
 ```
 
-## Usage
+For Expo projects:
 
-### React
-
-```jsx
-import { BMWLogo, BMWLogoDark, AudiIcon } from "@cardog-icons/react";
-// or import the generic Icon component
-import { Icon } from "@cardog-icons/react";
-
-function App() {
-  return (
-    <div>
-      {/* Color variant (default) */}
-      <BMWLogo size={48} />
-      <AudiIcon size={32} />
-
-      {/* Mono/Dark variant - great for dark backgrounds */}
-      <BMWLogoDark size={48} className="text-white" />
-
-      {/* Using generic Icon component */}
-      <Icon name="BMWLogo" size={48} />
-      <Icon name="BMWLogoDark" size={48} />
-    </div>
-  );
-}
+```bash
+npx expo install @cardog-icons/react-native react-native-svg
 ```
 
-### React Native
+## Usage
+
+### Importing specific icons
 
 ```jsx
-import { BMWLogo, BMWLogoDark, AudiIcon } from "@cardog-icons/react-native";
-// or import the generic Icon component
-import { Icon } from "@cardog-icons/react-native";
+import {
+  BMWLogo,
+  BMWLogoDark,
+  AudiIcon,
+  TeslaWordmark,
+} from "@cardog-icons/react-native";
 
-function App() {
+function MyScreen() {
   return (
-    <View>
-      {/* Color variant (default) */}
+    <View style={{ padding: 20 }}>
+      {/* Color variants (default) */}
       <BMWLogo width={48} height={48} />
       <AudiIcon width={32} height={32} />
+      <TeslaWordmark width={120} height={24} />
 
-      {/* Mono/Dark variant */}
+      {/* Mono/Dark variants - great for dark mode */}
       <BMWLogoDark width={48} height={48} fill="white" />
-
-      {/* Using generic Icon component */}
-      <Icon name="BMWLogo" width={48} height={48} />
     </View>
   );
 }
 ```
 
-## Icon Naming Convention
+### Using the generic Icon component
 
-Icons follow a consistent naming pattern:
+```jsx
+import { Icon } from "@cardog-icons/react-native";
 
-- `{Brand}Icon` - Compact badge/emblem icon
-- `{Brand}Logo` - Full logo
-- `{Brand}LogoHorizontal` - Horizontal logo layout
-- `{Brand}Wordmark` - Text-only brand name
+function MyScreen() {
+  return (
+    <View>
+      <Icon name="BMWLogo" width={48} height={48} />
+      <Icon name="BMWLogoDark" width={48} height={48} fill="white" />
+      <Icon name="AudiIcon" width={32} height={32} />
+    </View>
+  );
+}
+```
 
-Each comes in two variants:
+## Icon Variants
 
-- Default (color) - e.g., `BMWLogo`
-- Dark/Mono - e.g., `BMWLogoDark`
+Each brand comes in two variants:
+
+| Variant | Suffix | Description                                  |
+| ------- | ------ | -------------------------------------------- |
+| Color   | (none) | Full-color brand logos for light backgrounds |
+| Mono    | `Dark` | Single-color icons for dark mode UIs         |
+
+## Available Icon Types
+
+- **Icon**: Compact badge/emblem icon
+- **Logo**: Full brand logo
+- **LogoHorizontal**: Horizontal logo with text
+- **Wordmark**: Text-only brand name
+
+### Naming Examples
+
+| Type       | Color               | Mono                    |
+| ---------- | ------------------- | ----------------------- |
+| Icon       | `BMWIcon`           | `BMWIconDark`           |
+| Logo       | `BMWLogo`           | `BMWLogoDark`           |
+| Horizontal | `BMWLogoHorizontal` | `BMWLogoHorizontalDark` |
+| Wordmark   | `BMWWordmark`       | `BMWWordmarkDark`       |
 
 ## Available Brands
 
-Acura, Alfa Romeo, Aston Martin, Audi, Bentley, BMW, Bugatti, Buick, BYD, Cadillac, Chevrolet, Chrysler, Dodge, Ferrari, Fiat, Ford, Genesis, GMC, Honda, Hummer, Hyundai, Infiniti, Jaguar, Jeep, Kia, Koenigsegg, Lamborghini, Land Rover, Lexus, Lincoln, Lotus, Lucid, Maserati, Mazda, Mercedes-Benz, McLaren, Mini, Mitsubishi, Nissan, Pagani, Polestar, Porsche, RAM, Rivian, Rolls-Royce, Subaru, Tesla, Toyota, VinFast, Volkswagen, Volvo
+Acura, Alfa Romeo, Aston Martin, Audi, Bentley, BMW, Bugatti*, Buick*, BYD, Cadillac, Chevrolet, Chrysler, Dodge, Ferrari, Fiat, Ford, Genesis, GMC, Honda, Hummer, Hyundai, Infiniti, Jaguar, Jeep, Kia, Koenigsegg*, Lamborghini, Land Rover, Lexus, Lincoln, Lotus, Lucid, Maserati, Mazda, Mercedes-Benz, McLaren, Mini, Mitsubishi, Nissan, Pagani*, Polestar, Porsche, RAM, Rivian\*, Rolls-Royce, Subaru, Tesla, Toyota, VinFast, Volkswagen, Volvo
 
-## Development
+\*Mono variant only
 
-### Setup
+## Props
 
-```bash
-# Clone the repo
-git clone https://github.com/cardog/cardog-icons.git
-cd cardog-icons
+All icon components accept the following props:
 
-# Install dependencies
-pnpm install
-
-# Build all packages
-pnpm build:all
-```
-
-### Scripts
-
-- `pnpm build`: Build all packages
-- `pnpm dev`: Start development mode for all packages
-- `pnpm optimize`: Optimize SVG files
-- `pnpm generate`: Generate icon components
-- `pnpm build:all`: Optimize SVGs, build core, generate components, and build all packages
-- `pnpm web`: Run the documentation website locally
-
-## Ownership
-
-All logos and assets are property of their respective owners, any issues can be filed in our Github repository
+| Prop          | Type               | Default | Description               |
+| ------------- | ------------------ | ------- | ------------------------- |
+| `width`       | `number \| string` | `24`    | Width of the icon         |
+| `height`      | `number \| string` | `24`    | Height of the icon        |
+| `fill`        | `string`           | -       | Fill color for mono icons |
+| `...svgProps` | `SvgProps`         | -       | Any valid SVG prop        |
 
 ## License
 
